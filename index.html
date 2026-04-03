@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>CYM Finanzas 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F7F7F7;color:#1A1A2E;font-size:14px;padding-bottom:80px}
+.topbar{background:#1A1A1A;color:#fff;padding:13px 16px 11px;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #FF2D78}
+.topbar h1{font-size:15px;font-weight:700;line-height:1.2}
+.topbar .sub{font-size:10px;opacity:.75;margin-top:1px}
+#save-badge{font-size:10px;font-weight:700;background:rgba(255,45,120,.4);padding:3px 8px;border-radius:10px;opacity:0;transition:opacity .4s;white-space:nowrap}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #EBEBEB;display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{flex:1;padding:8px 2px 6px;border:none;background:none;font-size:9px;color:#999;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit}
+.nav-btn.active{color:#FF2D78;font-weight:700}
+.nav-btn svg{width:20px;height:20px;stroke-width:2;fill:none;stroke:currentColor}
+.panel{display:none;padding:12px 14px}.panel.active{display:block}
+.card{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;border:1px solid #E8E8E8}
+.card-title{font-size:14px;font-weight:700;margin-bottom:12px}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border-radius:10px;padding:12px 14px;border:1px solid #E8E8E8}
+.kpi-lbl{font-size:11px;color:#888;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.kpi-val{font-size:20px;font-weight:700;line-height:1.1}
+.green{color:#0F6E56}.red{color:#C0392B}.amber{color:#B7860B}.blue{color:#1A5276}.purple{color:#FF2D78}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:11px;color:#666;margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.field input,.field select{width:100%;padding:10px 12px;border:1px solid #D8DCE0;border-radius:8px;font-size:14px;font-family:inherit;background:#fff;color:#1A1A2E;-webkit-appearance:none}
+.field input:focus,.field select:focus{outline:none;border-color:#FF2D78}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{padding:11px 20px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;border:none;font-family:inherit;display:block;width:100%;text-align:center}
+.btn-primary{background:#1A1A1A;color:#fff}.btn-primary:active{background:#333}
+.btn-sm{padding:5px 10px;font-size:12px;font-weight:600;border-radius:6px;cursor:pointer;font-family:inherit;display:inline-block;width:auto}
+.btn-edit{background:#F8F8F8;color:#1A1A1A;border:1px solid #D0D0D0}
+.btn-del{background:#fff;border:1px solid #E0E0E0;color:#999}
+.pblock{border-radius:8px;padding:12px;margin-bottom:10px}
+.pb1{background:#F0FEFA;border:1px solid #FFAAC8}
+.pb2{background:#FFFBF5;border:1px solid #F0D9B5}
+.pb-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.pb1 .pb-title{color:#FF2D78}.pb2 .pb-title{color:#B7860B}
+.badge{display:inline-block;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:700}
+.bg-green{background:#EAF3DE;color:#27500A}.bg-red{background:#FADBD8;color:#922B21}
+.bg-amber{background:#FAEEDA;color:#7D5B00}.bg-blue{background:#DBEAFE;color:#1A5276}
+.bg-teal{background:#FFE8F0;color:#085041}.bg-purple{background:#EEEDFE;color:#3C3489}.bg-gray{background:#F1EFE8;color:#5F5E5A}
+.srow{padding:11px 0;border-bottom:1px solid #F0F2F5}.srow:last-child{border-bottom:none}
+.drow{padding:11px 0;border-bottom:1px solid #F0F2F5}.drow:last-child{border-bottom:none}
+.erow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #F0F2F5}.erow:last-child{border-bottom:none}
+.sep{font-size:11px;font-weight:700;color:#FF2D78;text-transform:uppercase;letter-spacing:.06em;padding:14px 0 6px;border-bottom:2px solid #FFD6E7;margin-bottom:2px}
+.sq-tip{background:#FEF3C7;border:1px solid #F0C060;border-radius:6px;padding:8px 12px;font-size:12px;color:#92600A;margin-bottom:10px;display:none}
+.mtable{width:100%;border-collapse:collapse;font-size:12px}
+.mtable th{font-size:10px;color:#888;text-transform:uppercase;padding:6px 6px;text-align:right;border-bottom:1px solid #E8ECF0;font-weight:700}
+.mtable th:first-child{text-align:left}
+.mtable td{padding:8px 6px;border-bottom:1px solid #F4F5F7;text-align:right}
+.mtable td:first-child{text-align:left;font-weight:600}
+.total-row td{font-weight:700;background:#F7F7F7;border-top:2px solid #D8DCE0}
+.msel select{width:100%;padding:8px 12px;border:1px solid #D8DCE0;border-radius:8px;font-size:14px;background:#fff;font-family:inherit;-webkit-appearance:none;margin-bottom:12px}
+.modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:200;overflow-y:auto;padding:16px}
+.modal{background:#fff;border-radius:14px;padding:20px;max-width:540px;margin:0 auto}
+.modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal-title{font-size:16px;font-weight:700}
+.modal-x{background:none;border:none;font-size:24px;cursor:pointer;color:#999}
+.empty{text-align:center;color:#AAA;font-size:13px;padding:24px 0}
+.hint{font-size:12px;color:#888;margin-bottom:10px}
+.actions-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.actions-bar button{padding:7px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+@media(min-width:600px){.kpi-grid{grid-template-columns:repeat(3,1fr)}.btn{width:auto;display:inline-block}}
+@media print{.topbar,.bottom-nav,.btn,.btn-sm,.modal-bg,.no-print{display:none!important}body{background:#fff;padding:0}.panel{display:block!important;padding:8px}.card{border:1px solid #ccc}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <h1><span style="color:#FF2D78;font-weight:800">ClickYour</span><span style="font-weight:400">Business</span> <span style="font-size:11px;opacity:.6;font-weight:400">Finanzas 2026</span></h1>
+    <div style="font-size:10px;opacity:.6;margin-top:1px" id="top-sub"></div>
+  </div>
+  <div id="save-badge">Guardado</div>
+</div>
+
+<div class="panel active" id="panel-dashboard"></div>
+
+<div class="panel" id="panel-sesiones">
+  <div class="card">
+    <div class="card-title">Nueva sesion CYM</div>
+    <div class="g2">
+      <div class="field"><label>Fecha sesion</label><input type="date" id="s-fecha"></div>
+      <div class="field"><label>Cliente</label><input type="text" id="s-cliente" placeholder="Nombre"></div>
+    </div>
+    <div class="g3">
+      <div class="field"><label>Tipo</label>
+        <select id="s-tipo">
+          <option>Familias</option><option>Retratos / Headshots</option><option>Comuniones</option>
+          <option>Eventos</option><option>Smash the Cake</option><option>Alquiler Estudio</option><option>Otro</option>
+        </select></div>
+      <div class="field"><label>Metodo</label>
+        <select id="s-metodo" onchange="prevSq()"><option>Zelle</option><option>Square</option><option>Otro</option></select></div>
+      <div class="field"><label>Precio $</label><input type="number" id="s-precio" placeholder="0.00" step="0.01" oninput="prevSq()"></div>
+    </div>
+    <div id="sq-tip" class="sq-tip"></div>
+    <div class="field"><label>Descripcion / Notas</label><input type="text" id="s-nota" placeholder="ej. 2 horas, locacion externa..."></div>
+    <div class="pblock pb1">
+      <div class="pb-title">Pago 1 — Reserva</div>
+      <div class="g3">
+        <div class="field"><label>Fecha</label><input type="date" id="s-fp1"></div>
+        <div class="field"><label>Monto $</label><input type="number" id="s-mp1" placeholder="0.00" step="0.01"></div>
+        <div class="field"><label>Estado</label><select id="s-ep1"><option>Pagado</option><option>Pendiente</option></select></div>
+      </div>
+    </div>
+    <div class="pblock pb2">
+      <div class="pb-title">Pago 2 — Saldo (opcional)</div>
+      <div class="g3">
+        <div class="field"><label>Fecha</label><input type="date" id="s-fp2"></div>
+        <div class="field"><label>Monto $</label><input type="number" id="s-mp2" placeholder="0.00" step="0.01"></div>
+        <div class="field"><label>Estado</label><select id="s-ep2"><option>N/A</option><option>Pagado</option><option>Pendiente</option></select></div>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="addSession()">+ Agregar sesion</button>
+  </div>
+  <div class="card">
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap">
+        <div class="card-title" style="margin-bottom:0">Sesiones (<span id="s-count">0</span>)</div>
+        <select id="s-fmes" onchange="rSessions()" style="padding:7px 10px;border:1px solid #D8DCE0;border-radius:8px;font-size:13px;background:#fff;font-family:inherit;-webkit-appearance:none">
+          <option value="0">Todos los meses</option>
+          <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+          <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+          <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+          <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+        </select>
+      </div>
+      <input type="text" id="s-search" oninput="rSessions()" placeholder="Buscar por nombre, tipo o metodo..." style="width:100%;padding:9px 12px;border:1px solid #D8DCE0;border-radius:8px;font-size:13px;font-family:inherit">
+    </div>
+    <div id="s-summary"></div>
+    <div id="s-list"></div>
+  </div>
+</div>
+
+<div class="panel" id="panel-ddcus">
+  <div class="card">
+    <div class="card-title">Nuevo ingreso DDCUS / Colegio</div>
+    <div class="g2">
+      <div class="field"><label>Fecha</label><input type="date" id="d-fecha"></div>
+      <div class="field"><label>Descripcion</label><input type="text" id="d-desc" placeholder="ej. Suplencias Febrero"></div>
+    </div>
+    <div class="g3">
+      <div class="field"><label>Monto $</label><input type="number" id="d-monto" placeholder="0.00" step="0.01"></div>
+      <div class="field"><label>Metodo</label>
+        <select id="d-metodo"><option>Deposito Directo</option><option>Zelle</option><option>Cheque</option><option>Otro</option></select></div>
+      <div class="field"><label>Estado</label>
+        <select id="d-estado"><option>Pagado</option><option>Pendiente</option></select></div>
+    </div>
+    <div class="field"><label>Nota (opcional)</label><input type="text" id="d-nota"></div>
+    <button class="btn btn-primary" onclick="addDDCUS()">+ Agregar ingreso</button>
+  </div>
+  <div class="card">
+    <div class="card-title">Ingresos DDCUS / Colegio</div>
+    <div id="d-list"></div>
+  </div>
+</div>
+
+<div class="panel" id="panel-gastos">
+  <div class="card">
+    <div class="card-title">Nuevo gasto</div>
+    <div class="g2">
+      <div class="field"><label>Categoria</label>
+        <select id="g-cat">
+          <option>Gastos Fijos</option><option>Suscripciones</option><option>Gastos Variables</option>
+          <option>Ninas</option><option>Deudas / Creditos</option><option>Ahorro</option>
+        </select></div>
+      <div class="field"><label>Concepto</label><input type="text" id="g-con" placeholder="ej. Lease Toyota"></div>
+    </div>
+    <div class="g2">
+      <div class="field"><label>Monto base $ / mes</label><input type="number" id="g-monto" placeholder="0.00" step="0.01"></div>
+      <div class="field"><label>Aplica a</label>
+        <select id="g-tipo" onchange="document.getElementById('g-mes-f').style.display=this.value==='esp'?'block':'none'">
+          <option value="todos">Todos los meses</option>
+          <option value="esp">Solo un mes especifico</option>
+        </select></div>
+    </div>
+    <div class="field" id="g-mes-f" style="display:none"><label>Mes</label>
+      <select id="g-mes">
+        <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+        <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+        <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+        <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+      </select></div>
+    <div class="field"><label>Nota (opcional)</label><input type="text" id="g-nota" placeholder="ej. pago minimo, vence el 15..."></div>
+    <button class="btn btn-primary" onclick="addExpense()">+ Agregar gasto</button>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap">
+      <div class="card-title" style="margin-bottom:0">Gastos registrados</div>
+      <select id="g-fmes" onchange="rExpenses()" style="padding:7px 10px;border:1px solid #D8DCE0;border-radius:8px;font-size:13px;background:#fff;font-family:inherit;-webkit-appearance:none">
+        <option value="0">Todos los meses</option>
+        <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+        <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+        <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+        <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+      </select>
+    </div>
+    <div id="g-total"></div>
+    <div id="g-list"></div>
+  </div>
+</div>
+
+<div class="panel" id="panel-resumen"></div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="showTab('dashboard')" id="nav-dashboard">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Dashboard
+  </button>
+  <button class="nav-btn" onclick="showTab('sesiones')" id="nav-sesiones">
+    <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    CYM
+  </button>
+  <button class="nav-btn" onclick="showTab('ddcus')" id="nav-ddcus">
+    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    DDCUS
+  </button>
+  <button class="nav-btn" onclick="showTab('gastos')" id="nav-gastos">
+    <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    Gastos
+  </button>
+  <button class="nav-btn" onclick="showTab('resumen')" id="nav-resumen">
+    <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    Resumen
+  </button>
+</nav>
+
+<script>
+const MN=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const SQ=0.031, KEY='cym2026_v4';
+const $f=n=>'$'+(Math.abs(n||0)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const mo=d=>d?parseInt(d.split('-')[1]||0):0;
+const curM=()=>new Date().getMonth()+1;
+
+// ── Default data ──────────────────────────────────────────────────────────
+const DS=[
+  {id:1,fecha:'2026-02-19',cliente:'Karina Camacho',tipo:'Comuniones',metodo:'Square',precio:295,fp1:'2026-02-19',mp1:150,ep1:'Pagado',fp2:'2026-04-01',mp2:145,ep2:'Pagado',nota:''},
+  {id:2,fecha:'2026-02-20',cliente:'Eileen Galo',tipo:'Comuniones',metodo:'Square',precio:295,fp1:'2026-02-20',mp1:150,ep1:'Pagado',fp2:'2026-04-01',mp2:145,ep2:'Pagado',nota:''},
+  {id:3,fecha:'2026-05-01',cliente:'Susana Renginfo',tipo:'Comuniones',metodo:'Zelle',precio:475,fp1:'2026-02-01',mp1:237.5,ep1:'Pagado',fp2:'2026-05-01',mp2:237.5,ep2:'Pagado',nota:''},
+  {id:4,fecha:'2026-03-02',cliente:'Marianela Mora',tipo:'Retratos / Headshots',metodo:'Square',precio:150,fp1:'2026-03-02',mp1:150,ep1:'Pagado',fp2:'',mp2:0,ep2:'N/A',nota:''},
+  {id:5,fecha:'2026-03-02',cliente:'Ilka Mora',tipo:'Retratos / Headshots',metodo:'Square',precio:150,fp1:'2026-03-02',mp1:150,ep1:'Pagado',fp2:'',mp2:0,ep2:'N/A',nota:''},
+  {id:6,fecha:'2026-03-02',cliente:'Grysel',tipo:'Retratos / Headshots',metodo:'Square',precio:150,fp1:'2026-03-02',mp1:150,ep1:'Pagado',fp2:'',mp2:0,ep2:'N/A',nota:''},
+  {id:7,fecha:'2026-03-06',cliente:'Fletcher',tipo:'Retratos / Headshots',metodo:'Square',precio:150,fp1:'2026-03-06',mp1:150,ep1:'Pagado',fp2:'',mp2:0,ep2:'N/A',nota:''},
+  {id:8,fecha:'2026-03-26',cliente:'Katherine Besana',tipo:'Retratos / Headshots',metodo:'Square',precio:150,fp1:'2026-03-26',mp1:150,ep1:'Pagado',fp2:'',mp2:0,ep2:'N/A',nota:''},
+  {id:9,fecha:'2026-03-10',cliente:'Vanessa Agostini',tipo:'Retratos / Headshots',metodo:'Zelle',precio:150,fp1:'2026-03-10',mp1:150,ep1:'Pagado',fp2:'',mp2:0,ep2:'N/A',nota:''},
+  {id:10,fecha:'2026-03-10',cliente:'Vanessa Zamora',tipo:'Retratos / Headshots',metodo:'Zelle',precio:380,fp1:'2026-03-10',mp1:380,ep1:'Pagado',fp2:'',mp2:0,ep2:'N/A',nota:'Branding'},
+  {id:11,fecha:'2026-03-20',cliente:'Klaudia Pepas',tipo:'Retratos / Headshots',metodo:'Zelle',precio:150,fp1:'2026-03-20',mp1:150,ep1:'Pagado',fp2:'',mp2:0,ep2:'N/A',nota:''},
+  {id:12,fecha:'2026-03-20',cliente:'Laura Bueno',tipo:'Comuniones',metodo:'Square',precio:295,fp1:'2026-03-20',mp1:150,ep1:'Pagado',fp2:'2026-04-01',mp2:145,ep2:'Pagado',nota:''},
+  {id:13,fecha:'2026-03-20',cliente:'Fotos Extras Nela',tipo:'Otro',metodo:'Zelle',precio:70,fp1:'2026-03-20',mp1:70,ep1:'Pagado',fp2:'',mp2:0,ep2:'N/A',nota:''},
+  {id:14,fecha:'2026-03-20',cliente:'Alquiler MOM',tipo:'Otro',metodo:'Zelle',precio:100,fp1:'2026-03-20',mp1:100,ep1:'Pagado',fp2:'',mp2:0,ep2:'N/A',nota:''},
+  {id:15,fecha:'2026-03-24',cliente:'Fotos Jenny',tipo:'Otro',metodo:'Zelle',precio:75,fp1:'2026-03-24',mp1:75,ep1:'Pagado',fp2:'',mp2:0,ep2:'N/A',nota:''},
+  {id:16,fecha:'2026-03-27',cliente:'Cumple Bautizo',tipo:'Familias',metodo:'Zelle',precio:596,fp1:'2026-03-27',mp1:596,ep1:'Pagado',fp2:'',mp2:0,ep2:'N/A',nota:''},
+  {id:17,fecha:'2026-03-27',cliente:'Estudio Irene',tipo:'Otro',metodo:'Zelle',precio:100,fp1:'2026-03-27',mp1:100,ep1:'Pagado',fp2:'',mp2:0,ep2:'N/A',nota:''},
+];
+const DD=[
+  {id:1,fecha:'2026-02-20',desc:'Suplencias Febrero',monto:822.18,metodo:'Deposito Directo',estado:'Pagado',nota:''},
+  {id:2,fecha:'2026-03-06',desc:'Suplencias Marzo (1ra quincena)',monto:351,metodo:'Deposito Directo',estado:'Pagado',nota:''},
+  {id:3,fecha:'2026-03-20',desc:'Suplencias Marzo (2da quincena)',monto:351,metodo:'Deposito Directo',estado:'Pagado',nota:''},
+  {id:4,fecha:'2026-03-05',desc:'Graduation Pictures Colegio',monto:290,metodo:'Zelle',estado:'Pagado',nota:''},
+];
+const DE=[
+  {id:1,cat:'Gastos Fijos',con:'Lease Carro (Toyota)',monto:490,mes:0,tipo:'todos',montoPorMes:{}},
+  {id:2,cat:'Gastos Fijos',con:'Seguro Valana',monto:35,mes:0,tipo:'todos',montoPorMes:{}},
+  {id:3,cat:'Suscripciones',con:'Mailchimp',monto:20,mes:0,tipo:'todos',montoPorMes:{}},
+  {id:4,cat:'Suscripciones',con:'Session (Usessions)',monto:29,mes:0,tipo:'todos',montoPorMes:{}},
+  {id:5,cat:'Suscripciones',con:'Canva',monto:15,mes:0,tipo:'todos',montoPorMes:{}},
+  {id:6,cat:'Suscripciones',con:'Claude',monto:20,mes:0,tipo:'todos',montoPorMes:{}},
+  {id:7,cat:'Gastos Variables',con:'Mercado / Supermercado',monto:1600,mes:0,tipo:'todos',montoPorMes:{}},
+  {id:8,cat:'Gastos Variables',con:'Grooming Canon',monto:100,mes:0,tipo:'todos',montoPorMes:{}},
+  {id:9,cat:'Deudas / Creditos',con:'Tarjeta Valana',monto:320,mes:0,tipo:'todos',montoPorMes:{}},
+  {id:10,cat:'Deudas / Creditos',con:'Bofa Master',monto:420,mes:0,tipo:'todos',montoPorMes:{}},
+  {id:11,cat:'Deudas / Creditos',con:'Bofa Visa',monto:250,mes:0,tipo:'todos',montoPorMes:{}},
+  {id:12,cat:'Deudas / Creditos',con:'Wells Fargo',monto:130,mes:0,tipo:'todos',montoPorMes:{},nota:''},
+];
+
+// ── State ──────────────────────────────────────────────────────────────────
+function loadData(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(!raw) return null;
+    var d=JSON.parse(raw);
+    if(d.sessions&&d.sessions.length&&'fp1' in d.sessions[0]){
+      d.expenses=(d.expenses||[]).map(function(e){return Object.assign({montoPorMes:{},nota:''},e);});
+      return d;
+    }
+  }catch(e){}
+  return null;
+}
+const saved=loadData();
+let ST=saved||{sessions:[...DS],ddcus:[...DD],expenses:[...DE]};
+let nS=Math.max(17,...ST.sessions.map(s=>s.id))+1;
+let nD=Math.max(4,...ST.ddcus.map(d=>d.id))+1;
+let nE=Math.max(12,...ST.expenses.map(e=>e.id))+1;
+
+function sv(){
+  try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}
+  showToast('Guardado ✓','#1A1A1A');
+}
+function showToast(msg,color){
+  let t=document.getElementById('toast');
+  if(!t){
+    t=document.createElement('div');t.id='toast';
+    t.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1A1A1A;color:#fff;padding:8px 20px;border-radius:20px;font-size:13px;font-weight:700;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.2)';
+    document.body.appendChild(t);
+  }
+  t.textContent=msg;t.style.background=color||'#1A1A1A';t.style.opacity='1';
+  clearTimeout(t._t);t._t=setTimeout(()=>t.style.opacity='0',1800);
+}
+
+// ── Calc helpers ──────────────────────────────────────────────────────────
+function gMes(e,m){
+  if(e.montoPorMes&&e.montoPorMes[m]!==undefined) return e.montoPorMes[m];
+  if(e.mes===0||e.mes===m) return e.monto;
+  return 0;
+}
+function cymI(m){
+  return ST.sessions.reduce((a,s)=>{
+    const r=s.metodo==='Square'?SQ:0;
+    if(s.fp1&&mo(s.fp1)===m&&s.ep1==='Pagado') a+=(s.mp1||0)*(1-r);
+    if(s.fp2&&mo(s.fp2)===m&&s.ep2==='Pagado') a+=(s.mp2||0)*(1-r);
+    return a;
+  },0);
+}
+function ddcI(m){return ST.ddcus.filter(d=>mo(d.fecha)===m&&(d.estado||'Pagado')==='Pagado').reduce((a,d)=>a+d.monto,0);}
+function expI(m){return ST.expenses.reduce((a,e)=>a+gMes(e,m),0);}
+
+// ── Navigation ─────────────────────────────────────────────────────────────
+const TABS=['dashboard','sesiones','ddcus','gastos','resumen'];
+function showTab(t){
+  TABS.forEach(x=>{
+    document.getElementById('panel-'+x).classList.toggle('active',x===t);
+    document.getElementById('nav-'+x).classList.toggle('active',x===t);
+  });
+  ({dashboard:rDash,sesiones:rSessions,ddcus:rDDCUS,gastos:rExpenses,resumen:rAnnual})[t]();
+}
+
+// ── Dashboard ──────────────────────────────────────────────────────────────
+function rDash(cm){
+  cm=cm||curM();
+  const cyminc=cymI(cm), ddcus=ddcI(cm), inc=cyminc+ddcus, exp=expI(cm), bal=inc-exp;
+  let zN=0,sqG=0,sqC=0,sqN=0;
+  ST.sessions.forEach(s=>{
+    const p1=s.fp1&&mo(s.fp1)===cm&&s.ep1==='Pagado';
+    const p2=s.fp2&&mo(s.fp2)===cm&&s.ep2==='Pagado';
+    if(s.metodo==='Zelle'){if(p1)zN+=s.mp1||0;if(p2)zN+=s.mp2||0;}
+    else if(s.metodo==='Square'){
+      if(p1){sqG+=s.mp1||0;sqC+=(s.mp1||0)*SQ;sqN+=(s.mp1||0)*(1-SQ);}
+      if(p2){sqG+=s.mp2||0;sqC+=(s.mp2||0)*SQ;sqN+=(s.mp2||0)*(1-SQ);}
+    }
+  });
+  const pend=ST.sessions.reduce((a,s)=>{
+    if(s.fp1&&mo(s.fp1)===cm&&s.ep1==='Pendiente') a+=s.mp1||0;
+    if(s.fp2&&mo(s.fp2)===cm&&s.ep2==='Pendiente') a+=s.mp2||0;
+    return a;
+  },0);
+  const pendL=ST.sessions.filter(s=>(s.fp1&&mo(s.fp1)===cm&&s.ep1==='Pendiente')||(s.fp2&&mo(s.fp2)===cm&&s.ep2==='Pendiente'));
+
+  document.getElementById('panel-dashboard').innerHTML=`
+    <div class="actions-bar no-print">
+      <button onclick="exportData()" style="background:#FFE8F0;color:#085041;border:1px solid #1A1A1A">Exportar backup</button>
+      <button onclick="document.getElementById('imp-in').click()" style="background:#fff;color:#666;border:1px solid #D8DCE0">Importar backup</button>
+      <button onclick="printReport()" style="background:#F5F5F5;color:#1A1A1A;border:1px solid #D0D0D0">Imprimir reporte</button>
+      <input type="file" id="imp-in" accept=".json" style="display:none" onchange="importData(event)">
+      <button onclick="rDashAnual()" style="background:#fff;color:#FF2D78;border:1px solid #1A1A1A;font-weight:700">Ver año completo</button>
+    </div>
+    <div class="msel"><select onchange="rDash(parseInt(this.value))" style="font-weight:700;color:#FF2D78">
+      ${MN.map((m,i)=>`<option value="${i+1}"${i+1===cm?' selected':''}>${m} 2026</option>`).join('')}
+    </select></div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-lbl">CYM neto</div><div class="kpi-val green">${$f(cyminc)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">DDCUS</div><div class="kpi-val purple">${$f(ddcus)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Total ingresos</div><div class="kpi-val green">${$f(inc)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Total egresos</div><div class="kpi-val red">${$f(exp)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Balance neto — ${MN[cm-1]}</div><div class="kpi-val ${bal>=0?'green':'red'}">${bal<0?'-':''}${$f(Math.abs(bal))}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Pendiente cobrar</div><div class="kpi-val amber">${$f(pend)}</div></div>
+    </div>
+    <div class="card"><div class="card-title">CYM por metodo — ${MN[cm-1]}</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between"><span class="badge bg-blue">Zelle neto</span><strong>${$f(zN)}</strong></div>
+        <div style="display:flex;justify-content:space-between"><span class="badge bg-amber">Square bruto</span><span>${$f(sqG)}</span></div>
+        <div style="display:flex;justify-content:space-between"><span class="badge bg-red">Comision Square</span><span class="red">-${$f(sqC)}</span></div>
+        <div style="display:flex;justify-content:space-between;border-top:1px solid #F0F2F5;padding-top:8px"><span class="badge bg-teal">Square neto</span><strong>${$f(sqN)}</strong></div>
+      </div>
+    </div>
+    ${pendL.length?`<div class="card"><div class="card-title red">Pendiente de cobrar — ${MN[cm-1]}</div>
+      ${pendL.map(s=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F4F5F7">
+        <div><div style="font-weight:700">${s.cliente}</div><div style="font-size:12px;color:#888">${s.tipo}</div></div>
+        <div>${s.ep1==='Pendiente'?`<div><span class="badge bg-red">P1: ${$f(s.mp1)}</span></div>`:''}${s.ep2==='Pendiente'?`<div><span class="badge bg-amber">P2: ${$f(s.mp2)}</span></div>`:''}</div>
+      </div>`).join('')}</div>`:''}
+    ${ST.ddcus.filter(d=>mo(d.fecha)===cm).length?`<div class="card"><div class="card-title">DDCUS / Colegio — ${MN[cm-1]}</div>
+      ${ST.ddcus.filter(d=>mo(d.fecha)===cm).map(d=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F4F5F7">
+        <div><div style="font-weight:600">${d.desc}</div><div style="font-size:12px;color:#888">${d.fecha} · ${d.metodo}</div></div>
+        <div style="display:flex;align-items:center;gap:8px"><span class="badge ${(d.estado||'Pagado')==='Pagado'?'bg-green':'bg-red'}">${d.estado||'Pagado'}</span><strong style="color:#FF2D78">${$f(d.monto)}</strong></div>
+      </div>`).join('')}</div>`:''}`;
+}
+
+function rDashAnual(){
+  let tC=0,tD=0,tI=0,tE=0;
+  const cm=curM();
+  const rows=MN.map((m,i)=>{
+    const mn=i+1,c=cymI(mn),d=ddcI(mn),ii=c+d,ee=expI(mn),bb=ii-ee;
+    tC+=c;tD+=d;tI+=ii;tE+=ee;
+    const cur=mn===cm;
+    const bc=bb>0?'color:#0F6E56':bb<0?'color:#C0392B':'color:#AAA';
+    return `<tr style="${cur?'background:#F0FEFA':''}">`+
+      `<td style="font-weight:${cur?700:600}">${m}${cur?' ◀':''}</td>`+
+      `<td style="color:#0F6E56">${c>0?$f(c):'-'}</td>`+
+      `<td style="color:#7D3C98">${d>0?$f(d):'-'}</td>`+
+      `<td style="font-weight:700">${ii>0?$f(ii):'-'}</td>`+
+      `<td style="color:#C0392B">${ee>0?$f(ee):'-'}</td>`+
+      `<td style="${bc};font-weight:700">${ii>0||ee>0?(bb<0?'-':'')+$f(Math.abs(bb)):'-'}</td></tr>`;
+  }).join('');
+  const tB=tI-tE;
+  document.getElementById('panel-dashboard').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div style="font-size:16px;font-weight:700;color:#FF2D78">Resumen anual 2026</div>
+      <button onclick="rDash()" style="padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid #1A1A1A;background:#FFE8F0;color:#085041;font-family:inherit">Ver mes</button>
+    </div>
+    <div class="kpi-grid" style="margin-bottom:14px">
+      <div class="kpi"><div class="kpi-lbl">CYM total</div><div class="kpi-val green">${$f(tC)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">DDCUS total</div><div class="kpi-val purple">${$f(tD)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Total ingresos</div><div class="kpi-val green">${$f(tI)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Total egresos</div><div class="kpi-val red">${$f(tE)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Balance anual</div><div class="kpi-val ${tB>=0?'green':'red'}">${tB<0?'-':''}${$f(Math.abs(tB))}</div></div>
+      <div class="kpi"><div class="kpi-lbl">CYM % ingresos</div><div class="kpi-val">${tI>0?Math.round(tC/tI*100):0}%</div></div>
+    </div>
+    <div class="card" style="overflow-x:auto"><table class="mtable">
+      <thead><tr><th>Mes</th><th>CYM</th><th>DDCUS</th><th>Ingresos</th><th>Egresos</th><th>Balance</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr class="total-row"><td>Total</td><td class="green">${$f(tC)}</td><td style="color:#FF2D78">${$f(tD)}</td><td>${$f(tI)}</td><td class="red">${$f(tE)}</td><td class="${tB>=0?'green':'red'}">${tB<0?'-':''}${$f(Math.abs(tB))}</td></tr></tfoot>
+    </table></div>
+    <div class="card">
+      <div class="card-title">Comisiones Square del año</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F0F2F5">
+        <span>Total comisiones pagadas a Square</span>
+        <strong class="red">-${$f(ST.sessions.reduce((a,s)=>a+(s.metodo==='Square'?(s.precio||0)*SQ:0),0))}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F0F2F5">
+        <span>Sesiones via Square</span>
+        <strong>${ST.sessions.filter(s=>s.metodo==='Square').length}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0">
+        <span>Sesiones via Zelle (sin comision)</span>
+        <strong class="green">${ST.sessions.filter(s=>s.metodo==='Zelle').length}</strong>
+      </div>
+    </div>`
+}
+
+// ── Sessions ───────────────────────────────────────────────────────────────
+function prevSq(){
+  const m=document.getElementById('s-metodo').value;
+  const p=parseFloat(document.getElementById('s-precio').value)||0;
+  const el=document.getElementById('sq-tip');
+  if(m==='Square'&&p>0){el.textContent=`Square descuenta ${$f(p*SQ)} (3.1%) → recibes ${$f(p*(1-SQ))} neto`;el.style.display='block';}
+  else el.style.display='none';
+}
+function addSession(){
+  const cli=document.getElementById('s-cliente').value.trim();
+  const pre=parseFloat(document.getElementById('s-precio').value)||0;
+  if(!cli||!pre){alert('Completa cliente y precio.');return;}
+  ST.sessions.push({id:nS++,fecha:document.getElementById('s-fecha').value,cliente:cli,tipo:document.getElementById('s-tipo').value,metodo:document.getElementById('s-metodo').value,precio:pre,fp1:document.getElementById('s-fp1').value,mp1:parseFloat(document.getElementById('s-mp1').value)||0,ep1:document.getElementById('s-ep1').value,fp2:document.getElementById('s-fp2').value,mp2:parseFloat(document.getElementById('s-mp2').value)||0,ep2:document.getElementById('s-ep2').value,nota:document.getElementById('s-nota').value.trim()});
+  sv();
+  ['s-fecha','s-cliente','s-precio','s-fp1','s-mp1','s-fp2','s-mp2','s-nota'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('s-ep1').value='Pagado';document.getElementById('s-ep2').value='N/A';
+  document.getElementById('sq-tip').style.display='none';
+  rSessions();
+}
+function delSession(id){if(!confirm('Eliminar sesion?'))return;ST.sessions=ST.sessions.filter(s=>s.id!==id);sv();rSessions();}
+function editS(id){
+  const s=ST.sessions.find(x=>x.id===id);if(!s)return;
+  openM(`Editar — ${s.cliente}`,`
+    <div class="g2"><div class="field"><label>Fecha sesion</label><input type="date" id="e-f" value="${s.fecha||''}"></div><div class="field"><label>Cliente</label><input type="text" id="e-c" value="${s.cliente}"></div></div>
+    <div class="g3">
+      <div class="field"><label>Tipo</label><select id="e-t">${['Familias','Retratos / Headshots','Comuniones','Eventos','Smash the Cake','Alquiler Estudio','Otro'].map(t=>`<option${s.tipo===t?' selected':''}>${t}</option>`).join('')}</select></div>
+      <div class="field"><label>Metodo</label><select id="e-m">${['Zelle','Square','Otro'].map(t=>`<option${s.metodo===t?' selected':''}>${t}</option>`).join('')}</select></div>
+      <div class="field"><label>Precio $</label><input type="number" id="e-p" value="${s.precio}" step="0.01"></div>
+    </div>
+    <div class="field"><label>Descripcion / Notas</label><input type="text" id="e-n" value="${s.nota||''}"></div>
+    <div class="pblock pb1"><div class="pb-title">Pago 1</div>
+      <div class="g3">
+        <div class="field"><label>Fecha</label><input type="date" id="e-fp1" value="${s.fp1||''}"></div>
+        <div class="field"><label>Monto $</label><input type="number" id="e-mp1" value="${s.mp1||0}" step="0.01"></div>
+        <div class="field"><label>Estado</label><select id="e-ep1"><option${s.ep1==='Pagado'?' selected':''}>Pagado</option><option${s.ep1==='Pendiente'?' selected':''}>Pendiente</option></select></div>
+      </div></div>
+    <div class="pblock pb2"><div class="pb-title">Pago 2</div>
+      <div class="g3">
+        <div class="field"><label>Fecha</label><input type="date" id="e-fp2" value="${s.fp2||''}"></div>
+        <div class="field"><label>Monto $</label><input type="number" id="e-mp2" value="${s.mp2||0}" step="0.01"></div>
+        <div class="field"><label>Estado</label><select id="e-ep2"><option${s.ep2==='N/A'?' selected':''}>N/A</option><option${s.ep2==='Pagado'?' selected':''}>Pagado</option><option${s.ep2==='Pendiente'?' selected':''}>Pendiente</option></select></div>
+      </div></div>
+    <button class="btn btn-primary" onclick="svS(${id})">Guardar cambios</button>`);
+}
+function svS(id){
+  const i=ST.sessions.findIndex(x=>x.id===id);if(i<0)return;
+  ST.sessions[i]={...ST.sessions[i],fecha:document.getElementById('e-f').value,cliente:document.getElementById('e-c').value.trim(),tipo:document.getElementById('e-t').value,metodo:document.getElementById('e-m').value,precio:parseFloat(document.getElementById('e-p').value)||0,fp1:document.getElementById('e-fp1').value,mp1:parseFloat(document.getElementById('e-mp1').value)||0,ep1:document.getElementById('e-ep1').value,fp2:document.getElementById('e-fp2').value,mp2:parseFloat(document.getElementById('e-mp2').value)||0,ep2:document.getElementById('e-ep2').value,nota:document.getElementById('e-n').value.trim()};
+  sv();closeM();rSessions();
+}
+function rSessions(){
+  const fm=parseInt((document.getElementById('s-fmes')||{}).value||0);
+  const q=((document.getElementById('s-search')||{}).value||'').toLowerCase().trim();
+  const all=[...ST.sessions].sort((a,b)=>(b.fecha||'')>(a.fecha||'')?1:-1);
+  let list=fm?all.filter(s=>mo(s.fecha)===fm||mo(s.fp1)===fm||mo(s.fp2)===fm):all;
+  if(q) list=list.filter(s=>s.cliente.toLowerCase().includes(q)||s.tipo.toLowerCase().includes(q)||s.metodo.toLowerCase().includes(q)||(s.nota||'').toLowerCase().includes(q));
+  document.getElementById('s-count').textContent=fm?`${list.length} de ${ST.sessions.length}`:ST.sessions.length;
+  const sumEl=document.getElementById('s-summary');
+  if(fm&&list.length){
+    const bruto=list.reduce((a,s)=>a+(s.precio||0),0);
+    const com=list.reduce((a,s)=>a+(s.metodo==='Square'?(s.precio||0)*SQ:0),0);
+    const cobr=list.reduce((a,s)=>{const r=s.metodo==='Square'?SQ:0;if(mo(s.fp1)===fm&&s.ep1==='Pagado')a+=(s.mp1||0)*(1-r);if(mo(s.fp2)===fm&&s.ep2==='Pagado')a+=(s.mp2||0)*(1-r);return a;},0);
+    const pend=list.reduce((a,s)=>{if(mo(s.fp1)===fm&&s.ep1==='Pendiente')a+=s.mp1||0;if(mo(s.fp2)===fm&&s.ep2==='Pendiente')a+=s.mp2||0;return a;},0);
+    sumEl.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-bottom:12px;padding:12px;background:#F0FEFA;border-radius:8px;border:1px solid #FFAAC8">
+      <div><div style="font-size:10px;color:#888;text-transform:uppercase">Sesiones</div><div style="font-weight:700;font-size:16px">${list.length}</div></div>
+      <div><div style="font-size:10px;color:#888;text-transform:uppercase">Bruto</div><div style="font-weight:700;font-size:16px">${$f(bruto)}</div></div>
+      <div><div style="font-size:10px;color:#888;text-transform:uppercase">Comision</div><div style="font-weight:700;font-size:16px;color:#C0392B">-${$f(com)}</div></div>
+      <div><div style="font-size:10px;color:#888;text-transform:uppercase">Cobrado</div><div style="font-weight:700;font-size:16px;color:#0F6E56">${$f(cobr)}</div></div>
+      ${pend>0?`<div><div style="font-size:10px;color:#888;text-transform:uppercase">Pendiente</div><div style="font-weight:700;font-size:16px;color:#C0392B">${$f(pend)}</div></div>`:''}
+    </div>`;
+  } else sumEl.innerHTML='';
+  const el=document.getElementById('s-list');
+  if(!list.length){el.innerHTML=`<div class="empty">${fm?'No hay sesiones en '+MN[fm-1]:'No hay sesiones.'}</div>`;return;}
+  el.innerHTML=list.map(s=>{
+    const c=s.metodo==='Square'?(s.precio||0)*SQ:0,n=s.precio-c;
+    const mb=s.metodo==='Zelle'?'bg-blue':s.metodo==='Square'?'bg-amber':'bg-gray';
+    return `<div class="srow">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px"><strong>${s.cliente}</strong><strong class="green">${$f(n)}</strong></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;font-size:12px">
+        <span class="badge bg-teal">${s.tipo}</span><span class="badge ${mb}">${s.metodo}</span>
+        ${s.fecha?`<span style="color:#AAA">${s.fecha}</span>`:''}
+        ${c>0?`<span class="red">-${$f(c)} comision</span>`:''}
+      </div>
+      ${s.nota?`<div style="font-size:12px;color:#666;font-style:italic;margin-bottom:5px">${s.nota}</div>`:''}
+      <div style="font-size:12px;margin-bottom:6px">
+        P1: <strong>${$f(s.mp1)}</strong> <span class="badge ${s.ep1==='Pagado'?'bg-green':'bg-red'}">${s.ep1}</span>${s.fp1?` <span style="color:#AAA">${s.fp1}</span>`:''}
+        ${s.ep2!=='N/A'?` &nbsp; P2: <strong>${$f(s.mp2)}</strong> <span class="badge ${s.ep2==='Pagado'?'bg-green':'bg-amber'}">${s.ep2}</span>${s.fp2?` <span style="color:#AAA">${s.fp2}</span>`:''}`:''}
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-sm btn-edit" onclick="editS(${s.id})">Editar</button>
+        <button class="btn-sm btn-del" onclick="delSession(${s.id})">Eliminar</button>
+      </div></div>`;
+  }).join('');
+}
+
+// ── DDCUS ──────────────────────────────────────────────────────────────────
+function addDDCUS(){
+  const desc=document.getElementById('d-desc').value.trim();
+  const monto=parseFloat(document.getElementById('d-monto').value)||0;
+  if(!desc||!monto){alert('Completa descripcion y monto.');return;}
+  ST.ddcus.push({id:nD++,fecha:document.getElementById('d-fecha').value,desc,monto,metodo:document.getElementById('d-metodo').value,estado:document.getElementById('d-estado').value,nota:document.getElementById('d-nota').value.trim()});
+  sv();['d-fecha','d-desc','d-monto','d-nota'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('d-estado').value='Pagado';rDDCUS();
+}
+function delDDCUS(id){if(!confirm('Eliminar?'))return;ST.ddcus=ST.ddcus.filter(d=>d.id!==id);sv();rDDCUS();}
+function editD(id){
+  const d=ST.ddcus.find(x=>x.id===id);if(!d)return;
+  openM(`Editar DDCUS`,`
+    <div class="g2"><div class="field"><label>Fecha</label><input type="date" id="ed-f" value="${d.fecha||''}"></div><div class="field"><label>Descripcion</label><input type="text" id="ed-d" value="${d.desc}"></div></div>
+    <div class="g3">
+      <div class="field"><label>Monto $</label><input type="number" id="ed-m" value="${d.monto}" step="0.01"></div>
+      <div class="field"><label>Metodo</label><select id="ed-met">${['Deposito Directo','Zelle','Cheque','Otro'].map(t=>`<option${d.metodo===t?' selected':''}>${t}</option>`).join('')}</select></div>
+      <div class="field"><label>Estado</label><select id="ed-est"><option${(d.estado||'Pagado')==='Pagado'?' selected':''}>Pagado</option><option${d.estado==='Pendiente'?' selected':''}>Pendiente</option></select></div>
+    </div>
+    <div class="field"><label>Nota</label><input type="text" id="ed-n" value="${d.nota||''}"></div>
+    <button class="btn btn-primary" onclick="svD(${id})">Guardar cambios</button>`);
+}
+function svD(id){
+  const i=ST.ddcus.findIndex(x=>x.id===id);if(i<0)return;
+  ST.ddcus[i]={...ST.ddcus[i],fecha:document.getElementById('ed-f').value,desc:document.getElementById('ed-d').value.trim(),monto:parseFloat(document.getElementById('ed-m').value)||0,metodo:document.getElementById('ed-met').value,estado:document.getElementById('ed-est').value,nota:document.getElementById('ed-n').value.trim()};
+  sv();closeM();rDDCUS();
+}
+function rDDCUS(){
+  const el=document.getElementById('d-list');
+  if(!ST.ddcus.length){el.innerHTML='<div class="empty">No hay ingresos.</div>';return;}
+  const tot=ST.ddcus.filter(d=>(d.estado||'Pagado')==='Pagado').reduce((a,d)=>a+d.monto,0);
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:2px solid #E0E0E0;margin-bottom:4px;font-weight:700"><span>Total cobrado 2026</span><span style="color:#FF2D78">${$f(tot)}</span></div>`+
+  [...ST.ddcus].sort((a,b)=>a.fecha>b.fecha?-1:1).map(d=>`
+    <div class="drow">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><div style="font-weight:700;display:flex;align-items:center;gap:6px">${d.desc}<span class="badge ${(d.estado||'Pagado')==='Pagado'?'bg-green':'bg-red'}">${d.estado||'Pagado'}</span></div>
+        <div style="font-size:12px;color:#888">${d.fecha||'-'} · ${d.metodo}${d.nota?' · '+d.nota:''}</div></div>
+        <strong style="color:#FF2D78" style="margin-left:10px;white-space:nowrap">${$f(d.monto)}</strong>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button class="btn-sm btn-edit" onclick="editD(${d.id})">Editar</button>
+        <button class="btn-sm btn-del" onclick="delDDCUS(${d.id})">Eliminar</button>
+      </div></div>`).join('');
+}
+
+// ── Expenses ───────────────────────────────────────────────────────────────
+function addExpense(){
+  const con=document.getElementById('g-con').value.trim();
+  const monto=parseFloat(document.getElementById('g-monto').value)||0;
+  if(!con||!monto){alert('Completa concepto y monto.');return;}
+  const tipo=document.getElementById('g-tipo').value;
+  const mes=tipo==='esp'?parseInt(document.getElementById('g-mes').value)||1:0;
+  ST.expenses.push({id:nE++,cat:document.getElementById('g-cat').value,con,monto,mes,tipo,montoPorMes:{},nota:document.getElementById('g-nota').value.trim()});
+  sv();document.getElementById('g-con').value='';document.getElementById('g-monto').value='';document.getElementById('g-nota').value='';rExpenses();
+}
+function delExpense(id){if(!confirm('Eliminar?'))return;ST.expenses=ST.expenses.filter(e=>e.id!==id);sv();rExpenses();}
+function editE(id){
+  const e=ST.expenses.find(x=>x.id===id);if(!e)return;
+  const showM=e.tipo==='esp';
+  openM(`Editar — ${e.con}`,`
+    <div class="g2">
+      <div class="field"><label>Categoria</label><select id="ee-c">${['Gastos Fijos','Suscripciones','Gastos Variables','Ninas','Deudas / Creditos','Ahorro'].map(c=>`<option${e.cat===c?' selected':''}>${c}</option>`).join('')}</select></div>
+      <div class="field"><label>Concepto</label><input type="text" id="ee-n" value="${e.con}"></div>
+    </div>
+    <div class="g2">
+      <div class="field"><label>Monto base $</label><input type="number" id="ee-m" value="${e.monto}" step="0.01"></div>
+      <div class="field"><label>Aplica a</label><select id="ee-t" onchange="document.getElementById('ee-mf').style.display=this.value==='esp'?'block':'none'">
+        <option value="todos"${e.tipo!=='esp'?' selected':''}>Todos los meses</option>
+        <option value="esp"${e.tipo==='esp'?' selected':''}>Solo un mes</option>
+      </select></div>
+    </div>
+    <div class="field" id="ee-mf" style="display:${showM?'block':'none'}"><label>Mes</label>
+      <select id="ee-mes">${MN.map((m,i)=>`<option value="${i+1}"${e.mes===i+1?' selected':''}>${m}</option>`).join('')}</select></div>
+    <div class="field"><label>Nota</label><input type="text" id="ee-nota" value="${e.nota||''}"></div>
+    <button class="btn btn-primary" onclick="svE(${id})">Guardar cambios</button>`);
+}
+function svE(id){
+  const i=ST.expenses.findIndex(x=>x.id===id);if(i<0)return;
+  const tipo=document.getElementById('ee-t').value;
+  const mes=tipo==='esp'?parseInt((document.getElementById('ee-mes')||{value:'1'}).value)||1:0;
+  ST.expenses[i]={...ST.expenses[i],cat:document.getElementById('ee-c').value,con:document.getElementById('ee-n').value.trim(),monto:parseFloat(document.getElementById('ee-m').value)||0,tipo,mes,nota:document.getElementById('ee-nota').value.trim()};
+  sv();closeM();rExpenses();
+}
+function editMes(id){
+  const e=ST.expenses.find(x=>x.id===id);if(!e)return;
+  const fm=parseInt((document.getElementById('g-fmes')||{}).value||curM());
+  const cur=(e.montoPorMes&&e.montoPorMes[fm]!==undefined)?e.montoPorMes[fm]:e.monto;
+  openM(`${e.con} — ${MN[fm-1]}`,`
+    <div class="hint">Monto base: <strong>$${e.monto.toFixed(2)}</strong> — este cambio aplica solo a ${MN[fm-1]}.</div>
+    <div class="g2">
+      <div class="field"><label>Mes</label><select id="em-mes">${MN.map((m,i)=>`<option value="${i+1}"${i+1===fm?' selected':''}>${m}</option>`).join('')}</select></div>
+      <div class="field"><label>Monto real este mes $</label><input type="number" id="em-m" value="${cur}" step="0.01"></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" style="flex:1" onclick="svMes(${id})">Guardar este mes</button>
+      <button class="btn" style="flex:1;border:1px solid #D8DCE0;background:#fff;color:#666" onclick="resetMes(${id})">Usar monto base</button>
+    </div>`);
+}
+function svMes(id){
+  const i=ST.expenses.findIndex(x=>x.id===id);if(i<0)return;
+  const mes=parseInt(document.getElementById('em-mes').value);
+  const monto=parseFloat(document.getElementById('em-m').value)||0;
+  if(!ST.expenses[i].montoPorMes) ST.expenses[i].montoPorMes={};
+  ST.expenses[i].montoPorMes[mes]=monto;
+  sv();closeM();rExpenses();
+}
+function resetMes(id){
+  const i=ST.expenses.findIndex(x=>x.id===id);if(i<0)return;
+  const mes=parseInt(document.getElementById('em-mes').value);
+  if(ST.expenses[i].montoPorMes) delete ST.expenses[i].montoPorMes[mes];
+  sv();closeM();rExpenses();
+}
+function rExpenses(){
+  const cats=['Gastos Fijos','Suscripciones','Gastos Variables','Ninas','Deudas / Creditos','Ahorro'];
+  const fm=parseInt((document.getElementById('g-fmes')||{}).value||0);
+  let html='', grand=0;
+  cats.forEach(cat=>{
+    const items=ST.expenses.filter(e=>e.cat===cat);if(!items.length)return;
+    const vis=fm?items.filter(e=>gMes(e,fm)>0):items;if(!vis.length)return;
+    const tot=vis.reduce((a,e)=>a+(fm?gMes(e,fm):e.monto),0);
+    grand+=tot;
+    html+=`<div class="sep">${cat} — ${$f(tot)}${fm?' este mes':'/mes'}</div>`;
+    vis.forEach(e=>{
+      const mv=fm?gMes(e,fm):e.monto;
+      const ov=fm&&e.montoPorMes&&e.montoPorMes[fm]!==undefined;
+      const diff=ov?mv-e.monto:0;
+      html+=`<div class="erow">
+        <div style="flex:1">
+          <div style="font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap">${e.con}
+            ${ov?`<span class="badge bg-amber" style="font-size:10px">Editado</span>`:''}
+            ${e.mes>0&&!fm?`<span style="font-size:11px;color:#888">Solo ${MN[e.mes-1]}</span>`:''}
+          </div>
+          ${ov&&Math.abs(diff)>.01?`<div style="font-size:11px;color:${diff>0?'#C0392B':'#0F6E56'}">${diff>0?'+':'-'}$${Math.abs(diff).toFixed(2)} vs base</div>`:''}
+          ${e.nota?`<div style="font-size:11px;color:#888;font-style:italic">${e.nota}</div>`:''}
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <strong>${$f(mv)}</strong>
+          ${fm?`<button class="btn-sm btn-edit" onclick="editMes(${e.id})">Este mes</button>`:''}
+          <button class="btn-sm btn-edit" onclick="editE(${e.id})">Editar</button>
+          <button class="btn-sm btn-del" onclick="delExpense(${e.id})">x</button>
+        </div></div>`;
+    });
+  });
+  const tot=document.getElementById('g-total');
+  if(tot) tot.innerHTML=fm?`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#FADBD8;border-radius:8px;margin-bottom:8px;font-weight:700"><span>Total ${MN[fm-1]}</span><span class="red" style="font-size:18px">${$f(grand)}</span></div>`:'';
+  document.getElementById('g-list').innerHTML=html||'<div class="empty">No hay gastos.</div>';
+}
+
+// ── Annual ──────────────────────────────────────────────────────────────────
+function rAnnual(){
+  let tC=0,tD=0,tI=0,tE=0;
+  const rows=MN.map((m,i)=>{
+    const mn=i+1,c=cymI(mn),d=ddcI(mn),ii=c+d,ee=expI(mn),bb=ii-ee;
+    tC+=c;tD+=d;tI+=ii;tE+=ee;
+    const bc=bb>0?'color:#0F6E56':bb<0?'color:#C0392B':'color:#AAA';
+    return `<tr><td>${m}</td><td class="green">${c>0?$f(c):'-'}</td><td style="color:#FF2D78">${d>0?$f(d):'-'}</td><td style="font-weight:700">${ii>0?$f(ii):'-'}</td><td class="red">${ee>0?$f(ee):'-'}</td><td style="${bc};font-weight:700">${ii>0||ee>0?(bb<0?'-':'')+$f(Math.abs(bb)):'-'}</td></tr>`;
+  }).join('');
+  const tB=tI-tE;
+  document.getElementById('panel-resumen').innerHTML=`
+    <div class="kpi-grid" style="margin-bottom:12px">
+      <div class="kpi"><div class="kpi-lbl">CYM total</div><div class="kpi-val green">${$f(tC)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">DDCUS total</div><div class="kpi-val purple">${$f(tD)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Total ingresos</div><div class="kpi-val green">${$f(tI)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Total egresos</div><div class="kpi-val red">${$f(tE)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Balance anual</div><div class="kpi-val ${tB>=0?'green':'red'}">${tB<0?'-':''}${$f(Math.abs(tB))}</div></div>
+      <div class="kpi"><div class="kpi-lbl">CYM % ingresos</div><div class="kpi-val">${tI>0?Math.round(tC/tI*100):0}%</div></div>
+    </div>
+    <div class="card" style="overflow-x:auto"><table class="mtable">
+      <thead><tr><th>Mes</th><th>CYM</th><th>DDCUS</th><th>Ingresos</th><th>Egresos</th><th>Balance</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr class="total-row"><td>Total</td><td class="green">${$f(tC)}</td><td style="color:#FF2D78">${$f(tD)}</td><td>${$f(tI)}</td><td class="red">${$f(tE)}</td><td class="${tB>=0?'green':'red'}">${tB<0?'-':''}${$f(Math.abs(tB))}</td></tr></tfoot>
+    </table></div>
+    <div class="card">
+      <div class="card-title">Comisiones Square del año</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F0F2F5">
+        <span>Total comisiones pagadas a Square</span>
+        <strong class="red">-${$f(ST.sessions.reduce((a,s)=>a+(s.metodo==='Square'?(s.precio||0)*SQ:0),0))}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F0F2F5">
+        <span>Sesiones via Square</span>
+        <strong>${ST.sessions.filter(s=>s.metodo==='Square').length}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0">
+        <span>Sesiones via Zelle (sin comision)</span>
+        <strong class="green">${ST.sessions.filter(s=>s.metodo==='Zelle').length}</strong>
+      </div>
+    </div>`
+}
+
+// ── Modal ──────────────────────────────────────────────────────────────────
+function openM(title,body){
+  var _mb=document.getElementById('modal-bg');if(_mb)_mb.remove();
+  const bg=document.createElement('div');bg.id='modal-bg';bg.className='modal-bg';
+  bg.innerHTML=`<div class="modal"><div class="modal-hdr"><div class="modal-title">${title}</div><button class="modal-x" onclick="closeM()">×</button></div>${body}</div>`;
+  bg.addEventListener('click',e=>{if(e.target===bg)closeM();});
+  document.body.appendChild(bg);
+}
+function closeM(){var _mb=document.getElementById('modal-bg');if(_mb)_mb.remove();}
+
+// ── Backup & Print ─────────────────────────────────────────────────────────
+function exportData(){
+  const blob=new Blob([JSON.stringify({version:'v4',date:new Date().toISOString(),...ST},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='CYM_Backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();
+}
+function importData(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      if(!d.sessions||!d.ddcus||!d.expenses){alert('Archivo invalido.');return;}
+      if(!confirm('Esto reemplaza todos tus datos actuales. Continuar?'))return;
+      ST={sessions:d.sessions,ddcus:d.ddcus,expenses:d.expenses.map(e=>({montoPorMes:{},...e}))};
+      nS=Math.max(0,...ST.sessions.map(s=>s.id))+1;
+      nD=Math.max(0,...ST.ddcus.map(d=>d.id))+1;
+      nE=Math.max(0,...ST.expenses.map(e=>e.id))+1;
+      sv();rDash();rSessions();rDDCUS();rExpenses();
+      alert('Backup restaurado.');
+    }catch(err){alert('Error: '+err.message);}
+  };
+  r.readAsText(file);ev.target.value='';
+}
+function printReport(){
+  const w=window.open('','_blank');
+  const cm=curM();
+  const cyminc=cymI(cm),ddcus=ddcI(cm),inc=cyminc+ddcus,exp=expI(cm),bal=inc-exp;
+  let tC=0,tD=0,tI=0,tE=0;
+  const rows=MN.map((m,i)=>{const mn=i+1,c=cymI(mn),d=ddcI(mn),ii=c+d,ee=expI(mn),bb=ii-ee;tC+=c;tD+=d;tI+=ii;tE+=ee;return `<tr><td>${m}</td><td>${c>0?$f(c):'-'}</td><td>${d>0?$f(d):'-'}</td><td><b>${ii>0?$f(ii):'-'}</b></td><td>${ee>0?$f(ee):'-'}</td><td style="color:${bb>=0?'#0F6E56':'#C0392B'}"><b>${ii>0||ee>0?(bb<0?'-':'')+$f(Math.abs(bb)):'-'}</b></td></tr>`;}).join('');
+  const srows=ST.sessions.map(s=>{const c=s.metodo==='Square'?(s.precio||0)*SQ:0;return `<tr><td>${s.fecha||'-'}</td><td>${s.cliente}</td><td>${s.tipo}</td><td>${s.metodo}</td><td>${$f(s.precio)}</td><td>${c>0?'-'+$f(c):'-'}</td><td><b>${$f(s.precio-c)}</b></td><td>${s.ep1} ${s.fp1||''}</td><td>${s.ep2==='N/A'?'-':s.ep2+' '+(s.fp2||'')}</td></tr>`;}).join('');
+  const drows=ST.ddcus.map(d=>`<tr><td>${d.fecha||'-'}</td><td>${d.desc}</td><td>${d.metodo}</td><td>${d.estado||'Pagado'}</td><td><b>${$f(d.monto)}</b></td></tr>`).join('');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>ClickYourBusiness — Reporte 2026</title><style>body{font-family:Arial,sans-serif;padding:20px;font-size:11px}h1{color:#FF2D78;font-size:16px}h2{color:#FF2D78;font-size:12px;border-bottom:2px solid #FF2D78;padding-bottom:3px;margin:16px 0 8px}.kpis{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}.kpi{background:#F7F7F7;padding:8px 12px;border-radius:6px}.kpi-l{font-size:9px;color:#888;text-transform:uppercase}.kpi-v{font-size:16px;font-weight:700}table{width:100%;border-collapse:collapse;margin-bottom:16px}th{background:#F7F7F7;padding:5px 6px;text-align:left;border-bottom:2px solid #E0E0E0;font-size:9px;text-transform:uppercase}td{padding:5px 6px;border-bottom:1px solid #F0F0F0}tr:last-child td{border-bottom:2px solid #E0E0E0;font-weight:700}.footer{font-size:9px;color:#AAA;margin-top:16px;border-top:1px solid #EEE;padding-top:6px}</style></head><body>
+    <h1>ClickYourBusiness — Reporte Financiero 2026</h1>
+    <p style="color:#888;font-size:10px;margin-bottom:16px">Generado el ${new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
+    <h2>Mes actual — ${MN[cm-1]}</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-l">CYM neto</div><div class="kpi-v" style="color:#0F6E56">${$f(cyminc)}</div></div>
+      <div class="kpi"><div class="kpi-l">DDCUS</div><div class="kpi-v" style="color:#7D3C98">${$f(ddcus)}</div></div>
+      <div class="kpi"><div class="kpi-l">Total ingresos</div><div class="kpi-v" style="color:#0F6E56">${$f(inc)}</div></div>
+      <div class="kpi"><div class="kpi-l">Total egresos</div><div class="kpi-v" style="color:#C0392B">${$f(exp)}</div></div>
+      <div class="kpi"><div class="kpi-l">Balance</div><div class="kpi-v" style="color:${bal>=0?'#0F6E56':'#C0392B'}">${bal<0?'-':''}${$f(Math.abs(bal))}</div></div>
+    </div>
+    <h2>Resumen Anual</h2>
+    <table><thead><tr><th>Mes</th><th>CYM</th><th>DDCUS</th><th>Ingresos</th><th>Egresos</th><th>Balance</th></tr></thead>
+    <tbody>${rows}</tbody><tfoot><tr><td>TOTAL</td><td>${$f(tC)}</td><td>${$f(tD)}</td><td>${$f(tI)}</td><td>${$f(tE)}</td><td>${$f(tI-tE)}</td></tr></tfoot></table>
+    <h2>Sesiones CYM (${ST.sessions.length})</h2>
+    <table><thead><tr><th>Fecha</th><th>Cliente</th><th>Tipo</th><th>Metodo</th><th>Precio</th><th>Comision</th><th>Neto</th><th>Pago 1</th><th>Pago 2</th></tr></thead><tbody>${srows}</tbody></table>
+    <h2>DDCUS / Colegio</h2>
+    <table><thead><tr><th>Fecha</th><th>Descripcion</th><th>Metodo</th><th>Estado</th><th>Monto</th></tr></thead><tbody>${drows}</tbody><tfoot><tr><td colspan="4">Total cobrado</td><td>${$f(ST.ddcus.filter(d=>(d.estado||'Pagado')==='Pagado').reduce((a,d)=>a+d.monto,0))}</td></tr></tfoot></table>
+    <div class="footer">CYM Finanzas 2026 · ${new Date().toISOString()}</div>
+    <script>window.onload=()=>window.print();<\/script></body></html>`);
+  w.document.close();
+}
+
+// ── Init ───────────────────────────────────────────────────────────────────
+document.getElementById('top-sub').textContent=
+  new Date().toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+rDash();rSessions();rDDCUS();rExpenses();
+
+// Auto-backup once per day if there's real data
+setTimeout(()=>{
+  const today = new Date().toISOString().slice(0,10);
+  const lastBak = localStorage.getItem('cym_last_backup');
+  const hasData = ST.sessions.length > 0 || ST.ddcus.length > 0;
+  if(hasData && lastBak !== today){
+    try{
+      const blob=new Blob([JSON.stringify({version:'v4',date:new Date().toISOString(),...ST},null,2)],{type:'application/json'});
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+      a.download='CYM_AutoBackup_'+today+'.json';
+      a.click();
+      localStorage.setItem('cym_last_backup', today);
+      showToast('Backup guardado','#FF2D78');
+    }catch(e){}
+  }
+}, 2000);
+// Check pending on load
+setTimeout(()=>{
+  const cm=curM();
+  const pend=ST.sessions.reduce((a,s)=>{
+    if(s.fp1&&mo(s.fp1)===cm&&s.ep1==='Pendiente') a+=s.mp1||0;
+    if(s.fp2&&mo(s.fp2)===cm&&s.ep2==='Pendiente') a+=s.mp2||0;
+    return a;
+  },0);
+  const pendD=ST.ddcus.filter(d=>d.estado==='Pendiente').length;
+  if(pend>0||pendD>0){
+    const msgs=[];
+    if(pend>0) msgs.push(`$${pend.toFixed(2)} pendiente de cobrar en CYM`);
+    if(pendD>0) msgs.push(`${pendD} ingreso${pendD>1?'s':''} DDCUS pendiente${pendD>1?'s':''}`);
+    showToast('⚠ '+msgs.join(' · '),'#FF2D78');
+  }
+},600);
+</script>
+<div id="app-ver" style="text-align:center;font-size:10px;color:#AAAAAA;padding:8px 0 4px">ClickYourBusiness v1.0 · 2026</div>
+</body>
+</html>
